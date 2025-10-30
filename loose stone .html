@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loose Stone Collection | Simplicity Co</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #222;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 0.9rem;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #222;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #555;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .icon-btn:hover {
+            color: #222;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 6rem 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+        
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+            font-size: 1.1rem;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        .page-title {
+            font-size: 2rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: #222;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #222;
+            color: white;
+            border-color: #222;
+        }
+        
+        .sort-select {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            font-size: 0.9rem;
+        }
+        
+        /* Stone Grid */
+        .stone-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stone-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .stone-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stone-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .stone-info {
+            padding: 1.5rem;
+        }
+        
+        .stone-name {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+        
+        .stone-type {
+            color: #777;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stone-price {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #222;
+        }
+        
+        .stone-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn {
+            padding: 0.7rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .btn-primary {
+            background-color: #222;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #444;
+        }
+        
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+        
+        /* Stone Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #222;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .modal-body {
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .modal-details {
+            padding: 1.5rem;
+        }
+        
+        .modal-stone-name {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+        
+        .modal-stone-type {
+            color: #777;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .modal-stone-price {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            color: #222;
+        }
+        
+        .modal-stone-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .stone-specs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .spec-label {
+            color: #777;
+        }
+        
+        .spec-value {
+            font-weight: 500;
+        }
+        
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #222;
+            color: #ddd;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .hero {
+                padding: 4rem 1.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .stone-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-image {
+                height: 250px;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .modal-body {
+                flex-direction: row;
+            }
+            
+            .modal-image {
+                width: 50%;
+                height: auto;
+            }
+            
+            .modal-details {
+                width: 50%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">MAXCIMAN INDIA</a>
+            
+            </nav>
+            <div class="header-actions">
+                <button class="icon-btn">🔍</button>
+                <button class="icon-btn">❤️</button>
+                <button class="icon-btn">👤</button>
+                <button class="icon-btn">🛒</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Loose Stone Collection</h1>
+        <p>Discover our curated selection of premium loose stones, perfect for custom jewelry creations or as standalone pieces of natural art.</p>
+        <a href="#collection" class="btn btn-primary">Explore Collection</a>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2 class="page-title" id="collection">Premium Loose Stones</h2>
+        
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All Stones</button>
+                <button class="filter-btn" data-filter="diamond">Diamonds</button>
+                <button class="filter-btn" data-filter="sapphire">Sapphires</button>
+                <button class="filter-btn" data-filter="emerald">Emeralds</button>
+                <button class="filter-btn" data-filter="ruby">Rubies</button>
+                <button class="filter-btn" data-filter="other">Other Gems</button>
+            </div>
+            <select class="sort-select">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+        </div>
+        
+        <!-- Stone Grid -->
+        <div class="stone-grid">
+            <!-- Stone 1 -->
+            <div class="stone-card" data-type="diamond">
+                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Brilliant Cut Diamond" class="stone-image">
+                <div class="stone-info">
+                    <h3 class="stone-name">Brilliant Cut Diamond</h3>
+                    <p class="stone-type">Diamond • 1.2 Carat</p>
+                    <p class="stone-price">$4,200</p>
+                    <div class="stone-actions">
+                        <button class="btn btn-secondary view-details" data-id="1">View Details</button>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stone 2 -->
+            <div class="stone-card" data-type="sapphire">
+                <img src="https://images.unsplash.com/photo-1571130596040-32b31bd50c5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Blue Sapphire" class="stone-image">
+                <div class="stone-info">
+                    <h3 class="stone-name">Ceylon Blue Sapphire</h3>
+                    <p class="stone-type">Sapphire • 2.5 Carat</p>
+                    <p class="stone-price">$3,800</p>
+                    <div class="stone-actions">
+                        <button class="btn btn-secondary view-details" data-id="2">View Details</button>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stone 3 -->
+            <div class="stone-card" data-type="emerald">
+                <img src="https://images.unsplash.com/photo-1599643478510-a6d8c5df0c3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Colombian Emerald" class="stone-image">
+                <div class="stone-info">
+                    <h3 class="stone-name">Colombian Emerald</h3>
+                    <p class="stone-type">Emerald • 1.8 Carat</p>
+                    <p class="stone-price">$2,950</p>
+                    <div class="stone-actions">
+                        <button class="btn btn-secondary view-details" data-id="3">View Details</button>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stone 4 -->
+            <div class="stone-card" data-type="ruby">
+                <img src="https://images.unsplash.com/photo-1519895609940-817f04fb4d9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Burmese Ruby" class="stone-image">
+                <div class="stone-info">
+                    <h3 class="stone-name">Burmese Ruby</h3>
+                    <p class="stone-type">Ruby • 1.5 Carat</p>
+                    <p class="stone-price">$3,500</p>
+                    <div class="stone-actions">
+                        <button class="btn btn-secondary view-details" data-id="4">View Details</button>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stone 5 -->
+            <div class="stone-card" data-type="other">
+                <img src="https://images.unsplash.com/photo-1599643477856-12c0d95761d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Tanzanite" class="stone-image">
+                <div class="stone-info">
+                    <h3 class="stone-name">Tanzanite</h3>
+                    <p class="stone-type">Gemstone • 3.2 Carat</p>
+                    <p class="stone-price">$1,850</p>
+                    <div class="stone-actions">
+                        <button class="btn btn-secondary view-details" data-id="5">View Details</button>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Stone 6 -->
+            <div class="stone-card" data-type="diamond">
+                <img src="https://images.unsplash.com/photo-1605100943025-5d5fd2f0b827?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Princess Cut Diamond" class="stone-image">
+                <div class="stone-info">
+                    <h3 class="stone-name">Princess Cut Diamond</h3>
+                    <p class="stone-type">Diamond • 0.8 Carat</p>
+                    <p class="stone-price">$2,800</p>
+                    <div class="stone-actions">
+                        <button class="btn btn-secondary view-details" data-id="6">View Details</button>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stone Detail Modal -->
+    <div class="modal" id="stoneModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Stone Details</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <img src="" alt="Stone Image" class="modal-image" id="modalImage">
+                <div class="modal-details">
+                    <h2 class="modal-stone-name" id="modalName">Stone Name</h2>
+                    <p class="modal-stone-type" id="modalType">Stone Type</p>
+                    <p class="modal-stone-price" id="modalPrice">Price</p>
+                    <p class="modal-stone-description" id="modalDescription">
+                        This premium stone has been carefully selected for its exceptional quality and brilliance. 
+                        Each stone in our collection is ethically sourced and certified for authenticity.
+                    </p>
+                    
+                    <div class="stone-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Carat Weight:</span>
+                            <span class="spec-value" id="modalCarat">1.2 ct</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Cut:</span>
+                            <span class="spec-value" id="modalCut">Excellent</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Color:</span>
+                            <span class="spec-value" id="modalColor">D</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Clarity:</span>
+                            <span class="spec-value" id="modalClarity">VS1</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Origin:</span>
+                            <span class="spec-value" id="modalOrigin">Botswana</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Certification:</span>
+                            <span class="spec-value" id="modalCert">GIA</span>
+                        </div>
+                    </div>
+                    
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" style="flex: 2;">Add to Cart</button>
+                        <button class="btn btn-secondary" style="flex: 1;">Save to Wishlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Simplicity Co</h3>
+                <ul class="footer-links">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Care Guide</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Connect</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">Facebook</a></li>
+                    <li><a href="#">Pinterest</a></li>
+                    <li><a href="#">Newsletter</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Visit Us</h3>
+                <ul class="footer-links">
+                    <li>123 Jewelry District</li>
+                    <li>New York, NY 10001</li>
+                    <li>Mon-Sat: 10AM-6PM</li>
+                    <li>Sun: 12PM-5PM</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Simplicity Co. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Stone data for the modal
+        const stoneData = {
+            1: {
+                name: "Brilliant Cut Diamond",
+                type: "Diamond • 1.2 Carat",
+                price: "$4,200",
+                image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                carat: "1.20 ct",
+                cut: "Excellent",
+                color: "D",
+                clarity: "VS1",
+                origin: "Botswana",
+                certification: "GIA"
+            },
+            2: {
+                name: "Ceylon Blue Sapphire",
+                type: "Sapphire • 2.5 Carat",
+                price: "$3,800",
+                image: "https://images.unsplash.com/photo-1571130596040-32b31bd50c5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                carat: "2.50 ct",
+                cut: "Oval",
+                color: "Royal Blue",
+                clarity: "VVS2",
+                origin: "Sri Lanka",
+                certification: "AGL"
+            },
+            3: {
+                name: "Colombian Emerald",
+                type: "Emerald • 1.8 Carat",
+                price: "$2,950",
+                image: "https://images.unsplash.com/photo-1599643478510-a6d8c5df0c3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                carat: "1.80 ct",
+                cut: "Emerald Cut",
+                color: "Deep Green",
+                clarity: "VS2",
+                origin: "Colombia",
+                certification: "Gübelin"
+            },
+            4: {
+                name: "Burmese Ruby",
+                type: "Ruby • 1.5 Carat",
+                price: "$3,500",
+                image: "https://images.unsplash.com/photo-1519895609940-817f04fb4d9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                carat: "1.50 ct",
+                cut: "Cushion",
+                color: "Pigeon Blood Red",
+                clarity: "VVS1",
+                origin: "Myanmar",
+                certification: "GRS"
+            },
+            5: {
+                name: "Tanzanite",
+                type: "Gemstone • 3.2 Carat",
+                price: "$1,850",
+                image: "https://images.unsplash.com/photo-1599643477856-12c0d95761d0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                carat: "3.20 ct",
+                cut: "Pear",
+                color: "Violet-Blue",
+                clarity: "Eye Clean",
+                origin: "Tanzania",
+                certification: "ICA"
+            },
+            6: {
+                name: "Princess Cut Diamond",
+                type: "Diamond • 0.8 Carat",
+                price: "$2,800",
+                image: "https://images.unsplash.com/photo-1605100943025-5d5fd2f0b827?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80",
+                carat: "0.80 ct",
+                cut: "Princess",
+                color: "F",
+                clarity: "VS2",
+                origin: "Canada",
+                certification: "IGI"
+            }
+        };
+
+        // DOM Elements
+        const modal = document.getElementById('stoneModal');
+        const closeBtn = document.querySelector('.close-btn');
+        const viewDetailBtns = document.querySelectorAll('.view-details');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // Open modal with stone details
+        viewDetailBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const stoneId = this.getAttribute('data-id');
+                const stone = stoneData[stoneId];
+                
+                if (stone) {
+                    document.getElementById('modalImage').src = stone.image;
+                    document.getElementById('modalName').textContent = stone.name;
+                    document.getElementById('modalType').textContent = stone.type;
+                    document.getElementById('modalPrice').textContent = stone.price;
+                    document.getElementById('modalCarat').textContent = stone.carat;
+                    document.getElementById('modalCut').textContent = stone.cut;
+                    document.getElementById('modalColor').textContent = stone.color;
+                    document.getElementById('modalClarity').textContent = stone.clarity;
+                    document.getElementById('modalOrigin').textContent = stone.origin;
+                    document.getElementById('modalCert').textContent = stone.certification;
+                    
+                    modal.style.display = 'flex';
+                }
+            });
+        });
+
+        // Close modal
+        closeBtn.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Filter functionality
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                const stoneCards = document.querySelectorAll('.stone-card');
+                
+                stoneCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-type') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Sort functionality
+        const sortSelect = document.querySelector('.sort-select');
+        sortSelect.addEventListener('change', function() {
+            // In a real application, this would sort the stones based on the selected option
+            alert(`Sorting by: ${this.options[this.selectedIndex].text}`);
+        });
+    </script>
+</body>
+</html>

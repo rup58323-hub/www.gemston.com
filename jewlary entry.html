@@ -1,0 +1,820 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Maximilian — Luxury Jewellery</title>
+  <meta name="description" content="Elegant jewellery homepage template" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8f7f5;
+      --paper: #ffffff;
+      --accent: #b8862b;
+      --muted: #8b857e;
+      --dark: #2b2b2b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .topbar {
+      background: linear-gradient(#fff, #fbfaf9);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .brand .logo {
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+
+    .brand .location {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    nav.main-nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    nav.main-nav a {
+      text-decoration: none;
+      color: var(--muted);
+      padding: 8px;
+      transition: color 0.18s ease;
+    }
+
+    nav.main-nav a:hover,
+    nav.main-nav a:focus {
+      color: var(--dark);
+      outline: none;
+    }
+
+    .search-cart {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-cart input[type="search"] {
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      width: 160px;
+      font-size: 13px;
+    }
+
+    .search-cart button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .search-cart button:focus {
+      outline: 2px solid var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 28px auto;
+      background: var(--paper);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(11, 11, 11, 0.06);
+    }
+
+    .slider {
+      position: relative;
+      height: 420px;
+      background: #eee;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      padding: 40px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0);
+      z-index: 2;
+    }
+
+    .slide .left {
+      flex: 1.1;
+      color: #fff;
+      padding: 20px 40px;
+    }
+
+    .slide .left h2 {
+      margin: 0 0 10px 0;
+      font-family: "Playfair Display", serif;
+      font-size: 36px;
+      line-height: 1;
+      letter-spacing: 1px;
+      color: #f8e6c6;
+    }
+
+    .slide .left p {
+      max-width: 520px;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 14px 0 24px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 4px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(184, 134, 43, 0.15);
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      background-color: #9f6f18;
+      outline: none;
+    }
+
+    .slide .right {
+      flex: 0.9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 10px;
+    }
+
+    .slide img {
+      max-height: 360px;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      object-fit: cover;
+    }
+
+    /* Slider arrows */
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.3s ease;
+    }
+
+    .arrow:hover,
+    .arrow:focus {
+      background: rgba(184, 134, 43, 0.85);
+      outline: none;
+    }
+
+    .arrow.left {
+      left: 18px;
+    }
+
+    .arrow.right {
+      right: 16px;
+    }
+
+    .arrow svg {
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+    }
+
+    /* Features beneath hero */
+    .features {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 26px;
+      padding: 30px;
+      background: var(--paper);
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+
+    .big-card {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--paper);
+      padding: 18px;
+      border-radius: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .big-card img {
+      width: 48%;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .big-card .meta {
+      padding: 8px 6px;
+    }
+
+    .big-card h3 {
+      font-family: "Playfair Display", serif;
+      margin: 6px 0;
+      font-size: 20px;
+      color: var(--dark);
+    }
+
+    .big-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .small-card {
+      background: var(--paper);
+      padding: 14px;
+      border-radius: 6px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .small-card img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .small-card h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .small-card p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    /* Collections strip */
+    .collections {
+      margin: 28px auto 48px;
+      max-width: 1200px;
+      padding: 18px 24px;
+      text-align: center;
+    }
+
+    .collections h3 {
+      font-family: "Playfair Display", serif;
+      margin: 10px 0 18px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      font-weight: 400;
+      font-size: 24px;
+    }
+
+    .thumb-row {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .thumb {
+      background: var(--paper);
+      width: 100px;
+      height: 100px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      transition: transform 0.18s ease;
+      cursor: pointer;
+    }
+
+    .thumb img {
+      max-width: 64px;
+      max-height: 64px;
+      object-fit: contain;
+    }
+
+    .thumb:hover,
+    .thumb:focus {
+      transform: translateY(-6px);
+      outline: none;
+    }
+
+    .thumb label {
+      font-size: 12px;
+      margin-top: 6px;
+      color: var(--muted);
+    }
+
+    /* Featured products grid */
+    .products {
+      max-width: 1200px;
+      margin: 0 auto 48px;
+      padding: 0 18px;
+      display: grid;
+      gap: 18px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product {
+      background: var(--paper);
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      cursor: pointer;
+    }
+
+    .product img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .product h4 {
+      margin: 10px 0 6px;
+      font-size: 16px;
+    }
+
+    .product p {
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .product:hover,
+    .product:focus-within {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.08);
+      outline: none;
+    }
+
+    /* Footer */
+    footer {
+      background: #f2f1ef;
+      padding: 28px 40px;
+      border-top: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 24px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .footer-grid .col {
+      min-width: 180px;
+      flex: 1 1 180px;
+    }
+
+    .footer-grid h5 {
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    .footer-grid a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      margin: 6px 0;
+      font-size: 13px;
+    }
+
+    .footer-grid a:hover,
+    .footer-grid a:focus {
+      color: var(--accent);
+      outline: none;
+    }
+
+    .subscribe p {
+      margin: 0 0 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .subscribe input[type="email"] {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      width: 100%;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    /* Small devices */
+    @media (max-width: 980px) {
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .products {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .slide .left h2 {
+        font-size: 30px;
+      }
+      .slide img {
+        max-height: 260px;
+      }
+      .slider {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav.main-nav {
+        display: none;
+      }
+      .topbar {
+        padding: 14px 16px;
+      }
+      .slider {
+        height: 330px;
+      }
+      .hero {
+        margin: 14px;
+      }
+      .products {
+        grid-template-columns: 1fr;
+      }
+      .collections .thumb-row {
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 6px;
+      }
+      .arrow {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <div class="logo">MAXIMILIAN</div>
+      <div class="location">INDIA</div>
+    </div>
+
+    <nav class="main-nav" role="navigation" aria-label="Main menu">
+      <a href="#">JEWELLERY</a>
+      <a href="#">COLLECTIONS</a>
+     <a href="#">LOOSE STONES</a>
+      <a href="#">GIFTS</a>
+      <a href="#">ABOUT</a>
+    </nav>
+
+    <div class="search-cart">
+      <input type="search" aria-label="Search jewellery" placeholder="Search" />
+      <button type="button" aria-label="Open cart">Cart</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="slider" id="slider" aria-live="polite" aria-atomic="true">
+        <!-- Slide 1 -->
+        <article class="slide active" data-index="0" style="background: linear-gradient(90deg, rgba(63,37,18,0.9) 0%, rgba(65,43,28,0.9) 100%);" role="group" aria-roledescription="slide" aria-label="Welcome to the golden age">
+          <div class="left">
+            <h2>WELCOME TO THE <br />GOLDEN AGE</h2>
+            <p>Exquisite handcrafted jewellery with timeless design. Discover our latest seasonal collection — where elegance meets mastery.</p>
+            <a href="#" class="btn">SHOW ME MORE</a>
+          </div>
+          <div class="right">
+            <img src="img1.jpg" alt="Model wearing golden jewellery" loading="lazy" />
+          </div>
+        </article>
+
+        <!-- Slide 2 -->
+        <article class="slide" data-index="1" style="background: linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(240,233,229,0.04) 100%);" role="group" aria-roledescription="slide" aria-label="Pearl jewellery collection">
+          <div class="left">
+            <h2>PEARL JEWELLERY</h2>
+            <p>Delicate designs featuring luminous pearls and subtle diamonds. Perfect for special moments.</p>
+            <a href="#" class="btn">EXPLORE PEARLS</a>
+          </div>
+          <div class="right">
+            <img src="img 2.jpg" alt="Pearl necklace" loading="lazy" />
+          </div>
+        </article>
+
+        <!-- Slide 3 -->
+        <article class="slide" data-index="2" style="background: linear-gradient(90deg, rgba(42,30,26,0.9) 0%, rgba(95,68,48,0.8) 100%);" role="group" aria-roledescription="slide" aria-label="Simplicity collection">
+          <div class="left">
+            <h2>SIMPLICITY COLLECTION</h2>
+            <p>Understated watches and rings — subtle luxury for everyday elegance.</p>
+            <a href="#" class="btn">VIEW COLLECTION</a>
+          </div>
+          <div class="right">
+            <img src="img3.jpg" alt="Watch" loading="lazy" />
+          </div>
+        </article>
+
+        <!-- arrows -->
+        <button class="arrow left" id="prev" aria-label="Previous slide" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+            <path d="M15 18l-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <button class="arrow right" id="next" aria-label="Next slide" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+            <path d="M9 6l6 6-6 6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- features beneath hero -->
+      <div class="features" aria-hidden="false">
+        <section class="big-card">
+          <img src="img4.webp" alt="Model wearing jewellery" loading="lazy" />
+          <div class="meta">
+            <h3>Diwali 2025</h3>
+            <p>Explore the Winter catalogue — soft tones, pure metals, refined jewels made by artisans. Limited pieces available.</p>
+            <a class="btn" href="#" style="margin-top:12px;">CATALOGUE</a>
+          </div>
+        </section>
+
+        <div class="grid-cards">
+          <section class="small-card">
+            <img src="img5.webp" alt="100% Natural & Lab - Certified Gemstone" loading="lazy" />
+            <div>
+              <h4>Yellow Sapphire (Pukhraj)</h4>
+              <p>100% Natural & Lab - Certified Gemstone</p>
+            </div>
+          </section>
+
+          <section class="small-card">
+            <img src="img6.webp" alt="Emerald" loading="lazy" />
+            <div>
+              <h4>Brazilian Emerald</h4>
+              <p>Exquisitely Emerald with secure settings.</p>
+            </div>
+          </section>
+
+          <section class="small-card">
+            <img src="img7.webp" alt="Classic watch detail" loading="lazy" />
+            <div>
+              <h4>Burmese Ruby (Old Burma)</h4>
+              <p>Burmese rubies (old burma) captivate with their deep red color and exceptional clarity,
+                 making them the most sought-after and valuable rubies in the world.</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="collections" aria-label="Featured collections">
+      <h3>FEATURED COLLECTIONS</h3>
+      <div class="thumb-row" id="thumbRow" tabindex="0" aria-label="Featured collection thumbnails">
+        <div class="thumb" tabindex="0" role="button" aria-label="Natural 3 Mukhi Rudraksha (Nepali)">
+          <img src="g8.webp" alt="Natural 3 Mukhi Rudraksha (Nepali)" loading="lazy" />
+          <label>Natural 3 Mukhi Rudraksha (Nepali)</label>
+        </div>
+        <div class="thumb" tabindex="0" role="button" aria-label="Victoria collection">
+          <img src="img8.webp" alt="Pearl (Moti)" loading="lazy" />
+          <label>Pearl (Moti)</label>
+        </div>
+        <div class="thumb" tabindex="0" role="button" aria-label="Anglene collection">
+          <img src="Opal_Stone.webp" alt="Opal Stone (Dhudhiya Pathar)" loading="lazy" />
+          <label>Opal Stone (Dhudhiya Pathar)</label>
+        </div>
+        <div class="thumb" tabindex="0" role="button" aria-label="Eden collection">
+          <img src="Fire_Opal.webp" alt="Fire Opal" loading="lazy" />
+          <label>Fire Opal</label>
+        </div>
+        <div class="thumb" tabindex="0" role="button" aria-label="Ariona collection">
+          <img src="rupy.webp" alt="Ruby (Manik)" loading="lazy" />
+          <label>Ruby (Manik)</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="products" aria-label="Featured products">
+      <article class="product" tabindex="0">
+        <img src="7 chakra.webp" alt="7 chakra Hematite Bracelet" loading="lazy" />
+        <h4>7 chakra Hematite Bracelet</h4>
+        <p>Balancing Energy Centers
+Wearing this bracelet encourages a balanced flow of energy throughout the body.</p>
+        <a class="btn" href="#">Shop</a>
+      </article>
+
+      <article class="product" tabindex="0">
+        <img src="Premium Handmade Shaligram Shree Yantra.webp" alt="Premium Handmade Shaligram Shree Yantra" loading="lazy" />
+        <h4>Premium Handmade Shaligram Shree Yantra</h4>
+        <p>Use Code- SAVE20  to get Flat 20% Off  on shopping of Rs. 3,100 and above.</p>
+        <a class="btn" href="#">Shop</a>
+      </article>
+
+      <article class="product" tabindex="0">
+        <img src="img10.webp" alt="Zambian Emerald - 2.4 Carats" loading="lazy" />
+        <h4>Zambian Emerald - 2.4 Carats</h4>
+        <p>For gold jewellery, an advance of ₹12,000 is collected. The final price will be based on current gold rates, final weight, making charges, etc. Our executive will contact you with complete details.</p>
+        <a class="btn" href="#">Shop</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <nav class="col" aria-label="Products">
+        <h5>PRODUCTS</h5>
+        <a href="#">Jewellery</a>
+  
+        <a href="#">New Arrivals</a>
+      </nav>
+
+      <nav class="col" aria-label="Customer Service">
+        <h5>CUSTOMER SERVICE</h5>
+        <a href="#">Contact Us</a>
+        <a href="#">Shipping</a>
+        <a href="#">Returns</a>
+      </nav>
+
+      <nav class="col" aria-label="About us">
+        <h5>ABOUT</h5>
+        <a href="#">Our Story</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </nav>
+
+      <section class="col subscribe" aria-label="Subscribe to newsletter">
+        <h5>SUBSCRIBE</h5>
+        <p>Get updates & exclusive offers</p>
+        <form onsubmit="event.preventDefault(); alert('Subscribed!');">
+          <input type="email" placeholder="Your email" required aria-label="Enter your email" />
+          <button class="btn" type="submit">Submit</button>
+        </form>
+      </section>
+    </div>
+
+    <div style="text-align:center;margin-top:18px;color:var(--muted);font-size:13px;">
+      © 2025 Maximilian. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const slides = document.querySelectorAll('.slide');
+      const next = document.getElementById('next');
+      const prev = document.getElementById('prev');
+      const thumbRow = document.getElementById('thumbRow');
+      let index = 0;
+      let auto = true;
+      let interval = null;
+
+      function show(i) {
+        slides.forEach(s => s.classList.remove('active'));
+        slides[i].classList.add('active');
+      }
+
+      function nextSlide() {
+        index = (index + 1) % slides.length;
+        show(index);
+      }
+      function prevSlide() {
+        index = (index - 1 + slides.length) % slides.length;
+        show(index);
+      }
+
+      if (next) next.addEventListener('click', () => {
+        nextSlide();
+        resetAuto();
+      });
+
+      if (prev) prev.addEventListener('click', () => {
+        prevSlide();
+        resetAuto();
+      });
+
+      [next, prev].forEach(button => {
+        if (button) {
+          button.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              button.click();
+            }
+          });
+        }
+      });
+
+      function startAuto() {
+        if (interval) clearInterval(interval);
+        interval = setInterval(nextSlide, 5000);
+      }
+      function resetAuto() {
+        if (auto) {
+          clearInterval(interval);
+          setTimeout(startAuto, 3000);
+        }
+      }
+
+      // Keyboard navigation
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { nextSlide(); resetAuto(); }
+        else if (e.key === 'ArrowLeft') { prevSlide(); resetAuto(); }
+      });
+
+      // Init
+      show(index);
+      if (auto) startAuto();
+
+      // Make thumb row draggable on small screens
+      if (thumbRow) {
+        let isDown = false, startX, scrollLeft;
+        thumbRow.addEventListener('mousedown', (e) => {
+          isDown = true;
+          thumbRow.classList.add('active');
+          startX = e.pageX - thumbRow.offsetLeft;
+          scrollLeft = thumbRow.scrollLeft;
+        });
+        thumbRow.addEventListener('mouseleave', () => { isDown = false; thumbRow.classList.remove('active'); });
+        thumbRow.addEventListener('mouseup', () => { isDown = false; thumbRow.classList.remove('active'); });
+        thumbRow.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - thumbRow.offsetLeft;
+          const walk = (x - startX) * 1.2;
+          thumbRow.scrollLeft = scrollLeft - walk;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

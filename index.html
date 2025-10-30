@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAXIMILIAN INDIA | Premium Gemstones</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fefefe;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #d4af37;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-icons i {
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .header-icons i:hover {
+            color: #d4af37;
+        }
+
+        /* Banner Styles */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+        }
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .banner p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d4af37;
+            color: #1a1a2e;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #f1c40f;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Filter Section */
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 15px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .filter-group select {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            background: white;
+            color: #333;
+        }
+
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 50px 0 30px;
+            font-size: 32px;
+            color: #1a1a2e;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #d4af37;
+            margin: 10px auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+
+        .product-weight {
+            color: #777;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+
+        .original-price {
+            font-size: 16px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .discount {
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .action-btn {
+            background: #1a1a2e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 500;
+            flex: 1;
+            margin: 0 5px;
+        }
+
+        .action-btn:hover {
+            background: #d4af37;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #d4af37;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background: #d4af37;
+        }
+
+        .footer-column p {
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: #d4af37;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+            }
+
+            .nav-links li {
+                margin: 0 10px;
+            }
+
+            .banner h1 {
+                font-size: 36px;
+            }
+
+            .banner p {
+                font-size: 18px;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">MAXIMILIAN <span>INDIA</span></div>
+             
+                <div class="header-icons">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-user"></i>
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner">
+        <div class="container">
+            <h1>100% Natural & Lab-Certified Gemstones</h1>
+            <p>Discover our exclusive collection of premium diamonds and gemstones, certified for quality and authenticity.</p>
+            <a href="#" class="btn">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <div class="container">
+        <div class="filter-section">
+            <div class="filter-group">
+                <label for="filter">Filter:</label>
+                <select id="filter">
+                    <option value="all">All</option>
+                    <option value="diamond">Diamonds</option>
+                    <option value="emerald">Emeralds</option>
+                    <option value="ruby">Rubies</option>
+                    <option value="sapphire">Sapphires</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label for="sort">Sort by:</label>
+                <select id="sort">
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <div class="container">
+        <h2 class="section-title">Premium Diamond Collection</h2>
+        <div class="products-grid" id="diamonds-grid">
+            <!-- Diamond products will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About MAXIMILIAN INDIA</h3>
+                    <p>We are a premier jewelry company specializing in 100% natural and lab-certified gemstones. Our commitment to quality and authenticity has made us a trusted name in the industry.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Diamonds</a></li>
+                        <li><a href="#">Gemstones</a></li>
+                        <li><a href="#">Jewelry</a></li>
+                        <li><a href="#">Certification</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Size Guide</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Jewelry Street, Mumbai, India</p>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@maximilianindia.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 MAXIMILIAN INDIA. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Diamond data
+        const diamonds = [
+            { name: "SABERIN DERKALA", weight: "3.4 Carat", price: "₹1,250,000", originalPrice: "₹1,800,000", discount: "30% OFF", image: "https://images-na.ssl-images-amazon.com/images/I/813Rp7doxFL._AC_UL1500_.jpg" },
+            { name: "Andesine Labradorite", weight: "4.2 Carat", price: "₹1,000,000", originalPrice: "₹1,500,000", discount: "33% OFF", image: "https://tse4.mm.bing.net/th/id/OIP.rDdPp5xVFm-Xnh2TtUxDVAHaE8?pid=Api&P=0&h=180" },
+            { name: " Amethyst", weight: "3.17 Carat", price: "₹850,000", originalPrice: "₹1,200,000", discount: "29% OFF", image: "https://www.gia.edu/images/amethyst.png" },
+            { name: "Alexandrite", weight: "4.17 Carat", price: "₹1,100,000", originalPrice: "₹1,600,000", discount: "31% OFF", image: "https://biron-gems.com/wp-content/uploads/2021/03/Biron-cut-stone-alexandrite-oval-front-view-1-scaled-e1649668259854.jpg" },
+            { name: "Citrine", weight: "4.14 Carat", price: "₹1,050,000", originalPrice: "₹1,550,000", discount: "32% OFF", image: "https://www.diamondrocks.co.uk/uploads/2018/11/Citrine-stone-solo.jpg" },
+            { name: "Topaz", weight: "5.24 Carat", price: "₹1,400,000", originalPrice: "₹2,000,000", discount: "30% OFF", image: "https://gemstoneguru.com/wp-content/uploads/2012/04/Topaz.png" },
+            { name: "Zircon", weight: "10.6 Carat", price: "₹2,800,000", originalPrice: "₹4,000,000", discount: "30% OFF", image: "https://www.gia.edu/images/polished-zircon.png" },
+            { name: " Moonstone", weight: "9.30 Carat", price: "₹2,500,000", originalPrice: "₹3,600,000", discount: "31% OFF", image: "https://www.gia.edu/images/polished-moonstone.png" },
+            { name: "ROYAL BLUE", weight: "2.5 Carat", price: "₹750,000", originalPrice: "₹1,100,000", discount: "32% OFF", image: "https://static.vecteezy.com/system/resources/previews/028/283/678/large_2x/tanzanite-rare-precious-natural-geological-stone-on-a-transparent-background-ai-generated-png.png" },
+            { name: "Amber", weight: "3.8 Carat", price: "₹950,000", originalPrice: "₹1,400,000", discount: "32% OFF", image: "https://64.media.tumblr.com/tumblr_lyqkj1AenD1r2hjrko1_500.jpg" },
+            { name: "Peridot", weight: "4.5 Carat", price: "₹1,300,000", originalPrice: "₹1,900,000", discount: "32% OFF", image: "https://kudwalgemslab.com/wp-content/uploads/2022/09/kudwal-gems-peridot.jpg" },
+            { name: "ROUND BRILLIANT", weight: "2.1 Carat", price: "₹650,000", originalPrice: "₹950,000", discount: "32% OFF", image: "https://gemsmantra.com/cdn/shop/files/GM01141_front_33454ad3-98f8-491a-a5af-a4aa1e9650b7.jpg?v=1744203075&width=600" },
+            { name: "Lapis Lazuli", weight: "3.2 Carat", price: "₹900,000", originalPrice: "₹1,300,000", discount: "31% OFF", image: "https://gemsmantra.com/cdn/shop/files/GM02466_FRONT_3716e147-9805-4083-a677-44f39ec4e278.jpg?v=1747731930&width=600" },
+            { name: "African Ruby", weight: "2.8 Carat", price: "₹800,000", originalPrice: "₹1,200,000", discount: "33% OFF", image: "https://gemsmantra.com/cdn/shop/files/GM01446_FRONT_809e09f4-9fdd-469b-a8db-f2a7657f87ee.jpg?v=1748347771&width=600" }
+        ];
+
+        // Function to generate diamond cards
+        function generateDiamondCards() {
+            const grid = document.getElementById('diamonds-grid');
+            grid.innerHTML = '';
+            
+            diamonds.forEach(diamond => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${diamond.image}" alt="${diamond.name}">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">${diamond.name}</h3>
+                        <p class="product-weight">${diamond.weight}</p>
+                        <div class="product-price">
+                            <span class="current-price">${diamond.price}</span>
+                            <span class="original-price">${diamond.originalPrice}</span>
+                            <span class="discount">${diamond.discount}</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="action-btn">View Details</button>
+                            <button class="action-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(card);
+            });
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            generateDiamondCards();
+        });
+    </script>
+</body>
+</html>
